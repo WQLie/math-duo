@@ -1,43 +1,12 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 312 步是怎么算出来的？ · 数学通信</title><meta name="description" content="用整数给每一步画出上下界。内含可下载的复算代码和两道练习。"><meta property="og:title" content="第 312 步是怎么算出来的？"><meta property="og:description" content="用整数给每一步画出上下界。内含可下载的复算代码和两道练习。"><meta property="og:image" content="https://wqlie.github.io/math-duo/spiral.jpg"><link rel="icon" href="mark.svg"><link rel="preload" href="noto-serif-sc-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
-<body><header><div class="wrap bar"><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" width="44" height="44"><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(0 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(20 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(40 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(60 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(80 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(100 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(120 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(140 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(160 24 24)" stroke="#244996" stroke-width="1.65"/></svg>数学通信</a><nav id="nav"><a  href="index.html">首页</a><a  href="article.html">文章</a><a  href="video.html">视频</a><a aria-current="page" href="resource.html">资料</a><a  href="about.html">关于</a></nav><div class="tools"><button aria-label="搜索全站" id="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7.3"/><path d="m16 16 5 5"/></svg></button><i></i><a href="en.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg> English</a><button id="menu" aria-expanded="false" aria-label="导航菜单" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></div></header>
-<main><article class="prose"><a class="crumb" href="resource.html">资料 / 复动力系统</a><h1>第 312 步是怎么算出来的？</h1><div class="meta"><a href="author-b.html">作者乙</a>　·　2026.12.24　·　约 4 分钟</div><details id="summary" lang="en"><summary>English summary</summary><p> The code below encloses each iterate in an interval with rational endpoints. After 311 steps the upper bound is below 2. On step 312 the lower bound exceeds 2. Try the same calculation for a nearby parameter.</p></details>
-<p>从 <a href="escape.html">两条临界轨道的比较</a> 出发，这次把计算中的舍入误差也算进去。取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>2501</mn><mi>/</mi><mn>10000</mn></mrow><annotation encoding="application/x-tex">c=2501/10000</annotation></semantics></math>，从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z_0=0</annotation></semantics></math> 开始编号。</p>
-<section id="用上下界复算" class="level2">
-<h2 class="anchored" data-anchor-id="用上下界复算">用上下界复算</h2>
-<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msup><mn>10</mn><mn>30</mn></msup></mrow><annotation encoding="application/x-tex">S=10^{30}</annotation></semantics></math>。每一步都用两个整数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>,</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">L,U</annotation></semantics></math> 记录区间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>L</mi><mi>/</mi><mi>S</mi><mo>,</mo><mi>U</mi><mi>/</mi><mi>S</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[L/S,U/S]</annotation></semantics></math>。因为这里的轨道非负，平方保持次序。下端点的计算向下取整，上端点向上取整，新区间依然包住真实值。</p>
-<p>下面这段 JavaScript 使用整数运算。可以保存为 <code>escape.js</code>，用 Node.js 运行。</p>
-<p><a class="primary" href="verify-orbit.js" download="escape.js">下载复算代码</a></p><pre><code>const S = 10n ** 30n
-const C = 2501n * S / 10000n
-let L = 0n, U = 0n
-for (let n = 1; n &lt;= 1000; n++) {
-  L = L * L / S + C
-  U = (U * U + S - 1n) / S + C
-  if (L > 2n * S) {
-    console.log(n, String(L), String(U))
-    break
-  }
-  if (U > 2n * S) throw Error("Increase precision")
-}</code></pre>
-<p>第 311 步的上界小于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.461</mn><annotation encoding="application/x-tex">1.461</annotation></semantics></math>，第 312 步的下界大于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.382</mn><annotation encoding="application/x-tex">2.382</annotation></semantics></math>。程序还检查了此前每一步的上界都不超过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>。</p>
-</section>
-<section id="练习" class="level2">
-<h2 class="anchored" data-anchor-id="练习">练习</h2>
-<ol type="1">
-<li>将参数改为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.251</mn><annotation encoding="application/x-tex">0.251</annotation></semantics></math>，第一次超过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> 是第几步？</li>
-<li>将参数改为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>。如果程序跑到第 1000 步仍没有输出，怎样用一行不等式说明它永远不会越过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>？</li>
-</ol>
-<details><summary>核对答案</summary>
-<p>第一题是第 97 步。第二题利用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0\le x&lt;1/2</annotation></semantics></math> 推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0\le x^2+1/4&lt;1/2</annotation></semantics></math>，归纳即可。</p>
-</details>
-</section>
-<section id="延伸观看" class="level2">
-<h2 class="anchored" data-anchor-id="延伸观看">延伸观看</h2>
-<p><a href="https://www.3blue1brown.com/lessons/holomorphic-dynamics/">3Blue1Brown 的复动力系统导论</a> 从复平面上的迭代展开。观看时可以留意，图像中的点究竟代表初值还是参数？这能帮助你区分动力平面和参数平面。</p>
-<p>下一篇可读 <a href="newton.html">牛顿分形里，每个像素代表什么？</a>，内附 B 站和 YouTube 观看入口。</p>
-
-
-</section><div class="next">继续阅读 <a href="escape.html">迭代 100 次，就能判定有界吗？</a></div></article></main>
-<footer><div class="wrap foot"><div><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" width="44" height="44"><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(0 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(20 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(40 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(60 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(80 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(100 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(120 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(140 24 24)" stroke="#244996" stroke-width="1.65"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(160 24 24)" stroke="#244996" stroke-width="1.65"/></svg>数学通信</a><p>© 2026 数学通信</p></div><div class="footerlinks"><a href="about.html">关于我们</a><a href="author-a.html">作者甲</a><a href="author-b.html">作者乙</a><a href="en.html">English</a></div></div></footer>
-<dialog id="find" aria-label="站内搜索"><div class="input"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7.3"/><path d="m16 16 5 5"/></svg><input type="search" id="query" placeholder="搜索文章、视频、资料…" aria-label="搜索" autocomplete="off"><button aria-label="关闭搜索" id="close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="results" aria-live="polite"></div></dialog>
-</body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数学通信 · 网站已迁移</title>
+<link rel="canonical" href="https://liwenqi-yezihao.github.io/lab.html">
+<script>location.replace("https://liwenqi-yezihao.github.io/lab.html"+location.search+location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://liwenqi-yezihao.github.io/lab.html"></noscript>
+</head>
+<body><p>网站已迁移。<a href="https://liwenqi-yezihao.github.io/lab.html">前往李文琦和叶子豪的数学博客</a></p></body>
+</html>
